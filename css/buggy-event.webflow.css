@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Obrazec 2";
-  src: url('../fonts/Obrazec-2.ttf') format("truetype");
+  src: url('../fonts/Obrazec-2-ext.ttf') format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -4779,7 +4779,7 @@ figcaption {
 
 @font-face {
   font-family: 'Obrazec 2';
-  src: url('../fonts/Obrazec-2.ttf') format('truetype');
+  src: url('../fonts/Obrazec-2-ext.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
