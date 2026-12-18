@@ -257,7 +257,7 @@ video::-webkit-media-controls,video::-webkit-media-controls-start-playback-butto
                   <source src="videos/main-video-rom_mp4.mp4" data-wf-ignore="true">
                   
                 </video></div>
-              <div class="hero-video-frame"><img src="images/video-frame.svg" loading="lazy" alt="" class="video-frame-pic desktop"><img src="images/video-frame-mobile.svg" loading="lazy" alt="" class="video-frame-pic mobile-only"></div>
+              <div class="hero-video-frame"><img src="images/video-frame.svg" loading="eager" alt="" class="video-frame-pic desktop"><img src="images/video-frame-mobile.svg" loading="eager" alt="" class="video-frame-pic mobile-only"></div>
             </div>
           </div>
         </div>
@@ -2372,6 +2372,21 @@ vs.forEach(function(v){io.observe(v)})})();
 document.addEventListener('click',function(e){var b=e.target.closest('.pd-yt');if(!b||b.querySelector('iframe'))return;
 var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/hkCc2w4AEnM?autoplay=1&rel=0&playsinline=1';
 f.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');b.innerHTML='';b.appendChild(f)});
+</script>
+<script>
+/* Надёжный запуск фоновых видео: iOS, встроенный браузер Instagram, режим энергосбережения */
+(function(){
+  function prep(v){v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');}
+  function tryPlay(v){prep(v);if(v.offsetParent===null&&getComputedStyle(v).display==='none')return;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  function hero(){return Array.prototype.slice.call(document.querySelectorAll('.hero-section video'));}
+  function kick(){hero().forEach(function(v){if(v.paused)tryPlay(v);});}
+  document.addEventListener('DOMContentLoaded',function(){
+    hero().forEach(function(v){prep(v);if(v.readyState<2){v.load();}tryPlay(v);v.addEventListener('canplay',function(){if(v.paused)tryPlay(v);});});
+    setTimeout(kick,800);setTimeout(kick,2500);
+  });
+  ['touchstart','touchend','click','scroll'].forEach(function(ev){window.addEventListener(ev,function h(){kick();},{passive:true,once:false});});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+})();
 </script>
 </body>
 </html>
