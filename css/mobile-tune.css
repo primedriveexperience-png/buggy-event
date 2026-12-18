@@ -1,0 +1,13 @@
+/* Phone layout: calmer headline size and tighter section spacing (hero untouched) */
+@media screen and (max-width: 767px) {
+  body .h2:not(.eng):not(.sm-text-54),
+  body .h2:not(.eng):not(.sm-text-54) strong { font-size: 15vw; line-height: .88; }
+  body .h2.sm-text-54 { font-size: 9.5vw; line-height: .92; }
+  body .program-section .h2.eng { font-size: 15vw; line-height: .88; }
+  .trip-section, .review-section, .gallery-section, .route-section, .take-section,
+  .about-section, .policy-section, .program-section { padding-top: 36px; padding-bottom: 28px; }
+  .footer-section { padding-top: 8px; }
+  .footer-section .title-block.cta-title { margin-top: 24px; }
+  .details-section .title-block.mt-200 { margin-top: 48px; }
+  .title-block { margin-bottom: 4px; }
+}
