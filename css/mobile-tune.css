@@ -1,33 +1,15 @@
-/* Phone layout in the style of the Lapland deck: left-aligned, compact headlines, tight rhythm (hero untouched) */
+/* Phone layout: centred like the original design, calmer headline size, tight rhythm (hero untouched) */
 @media screen and (max-width: 767px) {
   body .h2:not(.eng):not(.sm-text-54),
-  body .h2:not(.eng):not(.sm-text-54) strong { font-size: 12.5vw; line-height: .9; letter-spacing: -.005em; }
+  body .h2:not(.eng):not(.sm-text-54) strong { font-size: 13vw; line-height: .9; }
   body .h2.sm-text-54 { font-size: 8.5vw; line-height: .95; }
-  body .program-section .h2.eng { font-size: 12.5vw; line-height: .9; }
+  body .program-section .h2.eng { font-size: 13vw; line-height: .9; }
 
-  /* section titles: left aligned like the deck */
-  .trip-section .title-block, .review-section .title-block, .gallery-section .h2,
-  .route-section .title-block, .take-section .h2, .details-section .title-block,
-  .about-section .title-block, .about-section .h2, .footer-section .title-block,
-  .program-section .title-block { text-align: left; align-items: flex-start; justify-content: flex-start; }
-  .trip-section .title-block *, .review-section .title-block *, .route-section .title-block *,
-  .details-section .title-block *, .footer-section .title-block *, .program-section .title-block * { text-align: left; }
-
-  /* tight vertical rhythm */
   .trip-section, .review-section, .gallery-section, .route-section, .take-section,
-  .about-section, .policy-section, .program-section { padding-top: 28px; padding-bottom: 16px; }
+  .about-section, .policy-section, .program-section { padding-top: 32px; padding-bottom: 20px; }
   .footer-section { padding-top: 4px; }
-  .footer-section .title-block.cta-title { margin-top: 16px; }
-  .details-section .title-block.mt-200 { margin-top: 32px; }
+  .footer-section .title-block.cta-title { margin-top: 20px; }
+  .details-section .title-block.mt-200 { margin-top: 36px; }
   .title-block { margin-bottom: 0; }
-  .trip-slider, .details-slider, .details-tabs { margin-top: 14px; }
-
-  /* every section headline (not hero): left, full width, same inset */
-  body section:not(.hero-section) .h2:not(.eng),
-  body section:not(.hero-section) .h2:not(.eng) strong { text-align: left; align-self: flex-start; margin-left: 0; margin-right: auto; width: 100%; }
-  .review-section .title-block { padding-left: 29px; padding-right: 29px; box-sizing: border-box; }
-  .gallery-section .gallery-title, .footer-section .title-block.cta-title { margin-left: 0; margin-right: auto; width: 100%; }
-  .program-section .program-title-block { justify-content: flex-start; align-items: flex-start; }
-  .program-section .be-block { justify-content: flex-start; align-items: flex-start; margin-left: 0; }
-  .program-section .h2.eng { text-align: left; }
+  .trip-slider, .details-slider, .details-tabs { margin-top: 16px; }
 }
