@@ -3,4 +3,78 @@ Allow: /
 Disallow: /thank-you
 Disallow: /thank-you-ua
 Disallow: /*/thank-you
+
+# AI assistants and search: allowed, so the site can be cited in AI answers
+User-agent: GPTBot
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: Claude-User
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: CCBot
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
+User-agent: Bytespider
+Allow: /
+Disallow: /thank-you
+Disallow: /thank-you-ua
+Disallow: /*/thank-you
+
 Sitemap: https://www.prime-drive-buggy.com/sitemap.xml
