@@ -589,7 +589,7 @@ once('#inc li',.35,x=>x.classList.add('on'));once('#pay .n',.4,()=>price());
 const tp=$('#talk p');tp.innerHTML=tp.textContent.split(' ').map((w,i)=>`<i style="--i:${i}">${w}</i>`).join(' ');once('#talk p',.25,()=>{const m=$('#talk img');load(m);$('#talk').classList.add('on')});
 
 /* карта: багги едет по рельефу сама, день за днём; нажатие или свайп показывает нужный день */
-{const KM=[[0,0],[0,200],[200,400],[0,100],[400,400]],MS=[3800,5800,5800,5000,3800],HOW=['Трансфер','На багги','На багги','По желанию, за доплату','Трансфер'],TO=[1,2,1,1,0],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{const KM=[[0,0],[0,200],[200,400],[0,100],[400,400]],MS=[3800,5800,5800,5000,3800],HOW=['Трансфер','На багги','На багги','За доплату','Трансфер'],TO=[1,2,1,1,0],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const map=$('#map'),km=$('#km'),how=$('#how'),days=$$('#route .days div'),shots=$$('#shots img'),tabs=$$('#tabs button'),pill=$('#pill'),bar5=$('#pill i'),pins=$$('.pin',map);
 let m3=null,cur=-1,auto=true,vis=false,timer=0,token=0,bar=null,kmv=0,ok=false,begun=false;
 /* пока 3D нет, под каждый день своя картинка карты */
