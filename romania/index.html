@@ -453,8 +453,8 @@ function draw(now){
  gl.uniform2f(U.R,W,H);gl.uniform1f(U.D,D);gl.uniform1f(U.T,now%900);gl.uniform3f(U.B,...S.B);gl.uniform2f(U.shake,(Math.random()-.5)*s*3,(Math.random()-.5)*s*4);gl.uniform2f(U.M,...S.m);gl.uniform2f(U.par,...S.par);
  gl.drawArrays(gl.TRIANGLES,0,3)}
 let last=0,slow=0,cnt=0;
-S.vis=1;S.scr=0;addEventListener('scroll',()=>{S.scr=performance.now()+160},{passive:true});const park=()=>{const y=-box.getBoundingClientRect().top,on=y<H*.10;if(on===!!S.vis||S.mode==='load'||S.mode==='launch')return;S.vis=on?1:0;if(!on){S.held=false;if(S.mode==='final'&&S.t<3){for(let i=0;i<60;i++)step(1/20,(last/1000||1)+i/20);draw(last/1000+3)}engine(0,0)}else last=performance.now()};addEventListener('scroll',park,{passive:true});
-function loop(ms){if(window.__hand||S.lite)return;requestAnimationFrame(loop);const raw=ms-last,dt=Math.min(.1,raw/1000);last=ms;if(S.mode==='load'||!S.vis||(S.mode==='final'&&S.t>2.2&&ms<S.scr))return;
+S.vis=1;S.scr=0;addEventListener('scroll',()=>{S.scr=performance.now()+160},{passive:true});const park=()=>{const y=-box.getBoundingClientRect().top,on=y<H*(S.mode==='idle'?.92:.10);if(on===!!S.vis||S.mode==='load'||S.mode==='launch')return;S.vis=on?1:0;if(!on){S.held=false;if(S.mode==='final'&&S.t<3){for(let i=0;i<60;i++)step(1/20,(last/1000||1)+i/20);draw(last/1000+3)}engine(0,0)}else last=performance.now()};addEventListener('scroll',park,{passive:true});
+function loop(ms){if(window.__hand||S.lite)return;requestAnimationFrame(loop);const raw=ms-last,dt=Math.min(.1,raw/1000);last=ms;if(S.mode==='load'||!S.vis||(ms<S.scr&&(S.mode==='final'&&S.t>2.2||S.mode==='idle'&&!S.go&&S.fr>3)))return;
  if(raw<1500){slow+=raw;if(++cnt===40){const a=slow/40;if(S.mode!=='launch'&&!window.__nolite){if(a>42&&S.q>.42){S.q*=a>80?.7:.88;layout()}else if(a>170&&S.mode==='idle'&&!S.go)return lite()}cnt=slow=0}}
  step(dt,ms/1000);draw(ms/1000);if(S.mode==='idle'&&S.fr<4&&++S.fr===4)S.t0=performance.now()}
 let askT=0;function ask(){const a=$('arr'),b=$('go');a.classList.remove('go');b.classList.remove('ask');void a.getBoundingClientRect();a.classList.add('go');b.classList.add('ask')}
