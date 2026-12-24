@@ -1626,10 +1626,10 @@ try{if(localStorage.getItem('pde-consent')==='yes')pdeLoad()}catch(e){}</script>
 </div><input class="hidden w-button" data-wait="Please wait..." type="submit" value="Submit"/>
 </form>
 <div class="w-form-done">
-<div>Thank you! Your submission has been received!</div>
+<div style="color:#1e1e1e">Zgłoszenie przyjęte. Wkrótce się odezwiemy.</div>
 </div>
 <div class="w-form-fail">
-<div>Oops! Something went wrong while submitting the form.</div>
+<div style="color:#1e1e1e">Nie wysłano. Sprawdź internet i spróbuj ponownie albo napisz do nas w <a href="https://t.me/primedriveexperience" style="color:#1e1e1e;text-decoration:underline">Telegram</a>.</div>
 </div>
 </div>
 </div>
@@ -2271,18 +2271,29 @@ const programSwiper = new Swiper(".program-swiper", {
 });
 </script>
 <script>
-/* lead goes to the owner's Google Sheet (no keys on the page) */
+/* lead goes to the owner's Google Sheet (no keys on the page); Webflow's own sender is stopped, the site does not live there */
 window.addEventListener("DOMContentLoaded",function(){
-  var form=document.getElementById("wf-form-Main-form-Info"); if(!form) return;
-  form.addEventListener("submit",function(){
+  var form=document.querySelector("form.contact-form-block"); if(!form) return;
+  var box=form.parentNode,ok=box.querySelector(".w-form-done"),bad=box.querySelector(".w-form-fail"),
+      label=form.querySelector(".form-submit"+".cta-btn-text"),text=label?label.textContent:"",busy=false;
+  form.addEventListener("submit",function(ev){
+    ev.preventDefault(); ev.stopImmediatePropagation(); if(busy) return; busy=true;
+    if(label) label.textContent="Wysyłamy…";
+    if(bad) bad.style.display="none";
     var v=function(i){var e=document.getElementById(i);return e?e.value.trim():""};
     var fd=new URLSearchParams();
     fd.append("entry.408272382",v("contact-name"));
     fd.append("entry.910830365",(v("phone")+" "+v("contact-tgnick")).trim());
     fd.append("entry.404105421","EXPEDITION: request from prime-drive-buggy site");
-    fd.append("entry.1899187334","Buggy Event RU / "+location.hostname);
-    try{fetch("https://docs.google.com/forms/d/e/1FAIpQLScgoaMl4Ls3mLwV3fnSAGPTThyPBP9pkufJ44xEBhq39ydAKQ/formResponse",{method:"POST",mode:"no-cors",body:fd})}catch(e){}
-  });
+    fd.append("entry.1899187334","Buggy Event PL / "+location.hostname);
+    var stop=window.AbortController?new AbortController():null,t=setTimeout(function(){if(stop) stop.abort()},15000);
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLScgoaMl4Ls3mLwV3fnSAGPTThyPBP9pkufJ44xEBhq39ydAKQ/formResponse",{method:"POST",mode:"no-cors",body:fd,signal:stop?stop.signal:undefined}).then(function(){
+      clearTimeout(t); if(ok) ok.style.display="block"; form.style.display="none";
+      setTimeout(function(){location.href=form.getAttribute("data-redirect")||"/thank-you"},500);
+    }).catch(function(){
+      clearTimeout(t); busy=false; if(label) label.textContent=text; if(bad) bad.style.display="block";
+    });
+  },true);
 });
 </script>
 <script>
