@@ -2286,8 +2286,10 @@ window.addEventListener("DOMContentLoaded",function(){
     fd.append("entry.910830365",(v("phone")+" "+v("contact-tgnick")).trim());
     fd.append("entry.404105421","EXPEDITION: request from prime-drive-buggy site");
     fd.append("entry.1899187334","Buggy Event DE / "+location.hostname);
+    /* a copy goes to the owner's Telegram; the sheet above stays the record, so a failure here is silent */
+    try{fetch("https://prime-drive-crm.vercel.app/api/lead",{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({name:v("contact-name"),phone:v("phone"),nick:v("contact-tgnick"),lang:document.documentElement.lang})}).catch(function(){})}catch(e){}
     var stop=window.AbortController?new AbortController():null,t=setTimeout(function(){if(stop) stop.abort()},15000);
-    fetch("https://docs.google.com/forms/d/e/1FAIpQLScgoaMl4Ls3mLwV3fnSAGPTThyPBP9pkufJ44xEBhq39ydAKQ/formResponse",{method:"POST",mode:"no-cors",body:fd,signal:stop?stop.signal:undefined}).then(function(){
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLScgoaMl4Ls3mLwV3fnSAGPTThyPBP9pkufJ44xEBhq39ydAKQ/formResponse",{method:"POST",mode:"no-cors",keepalive:true,body:fd,signal:stop?stop.signal:undefined}).then(function(){
       clearTimeout(t); if(ok) ok.style.display="block"; form.style.display="none";
       setTimeout(function(){location.href=form.getAttribute("data-redirect")||"/thank-you"},500);
     }).catch(function(){
