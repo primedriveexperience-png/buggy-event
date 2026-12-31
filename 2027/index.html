@@ -8,7 +8,7 @@ i{display:block;width:180px;height:6px;border-radius:3px;background:#ffffff2e;ov
 <body><b>&#9829;</b><i><u id="p"></u></i><span id="t"></span>
 <script>
 (async()=>{const t=document.getElementById('t'),p=document.getElementById('p');
-const h=location.hash.slice(1).match(/^[\w-]{22}/);
+const h=(location.hash.slice(1)||new URLSearchParams(location.search).get('k')||'').match(/^[\w-]{22}/);
 if(!h){t.textContent='Ссылка неполная. Открой её целиком.';return}
 try{
 const k=Uint8Array.from(atob(h[0].replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
