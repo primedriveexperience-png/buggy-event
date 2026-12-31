@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Для тебя</title><meta property="og:title" content="Для тебя"><meta property="og:description" content="Открой">
+<style>html,body{height:100%}body{margin:0;background:#1b0513;color:#fff1ea;font:18px/1.5 system-ui,sans-serif;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:0 24px;box-sizing:border-box}
+b{font-size:76px;line-height:1;color:#ff8fa6;animation:b 1s infinite}@keyframes b{0%,40%,to{transform:none}15%{transform:scale(1.18)}}
+i{display:block;width:180px;height:6px;border-radius:3px;background:#ffffff2e;overflow:hidden}i u{display:block;height:100%;width:0;background:#f2cf8d}</style></head>
+<body><b>&#9829;</b><i><u id="p"></u></i><span id="t"></span>
+<script>
+(async()=>{const t=document.getElementById('t'),p=document.getElementById('p');
+const h=location.hash.slice(1).match(/^[\w-]{22}/);
+if(!h){t.textContent='Ссылка неполная. Открой её целиком.';return}
+try{
+const k=Uint8Array.from(atob(h[0].replace(/-/g,'+').replace(/_/g,'/')+'=='),c=>c.charCodeAt(0));
+const r=await fetch('d.bin?v=1');if(!r.ok)throw 0;
+const total=+r.headers.get('content-length')||0,rd=r.body.getReader(),a=[];let n=0;
+for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);n+=value.length;if(total)p.style.width=Math.min(100,n/total*100)+'%'}
+const d=new Uint8Array(await new Blob(a).arrayBuffer());
+const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+const o=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12));
+const s=new TextDecoder().decode(o);document.open();document.write(s);document.close();
+}catch(e){t.textContent='Не загрузилось. Обнови страницу.'}})();
+</script></body></html>
